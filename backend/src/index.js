@@ -7,6 +7,11 @@ import { connectDB } from './lib/db.js';
 import { clerkMiddleware } from "@clerk/express";
 import cors from "cors";
 import job from "./lib/corn.js";
+import clerkWebhook from "./webhooks/clerk.webhook.js";
+
+// it's important that you don't parse the webhook event data, it should be in the raw format
+app.use("/api/webhooks/clerk", express.raw({ type: "application/json" }), clerkWebhook);
+
 
 const app = express()
 const PORT = process.env.PORT
