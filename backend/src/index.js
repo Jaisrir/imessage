@@ -6,6 +6,7 @@ import User from './models/user.model.js'
 import { connectDB } from './lib/db.js';
 import { clerkMiddleware } from "@clerk/express";
 import cors from "cors";
+import job from "./lib/cron.js";
 
 const app = express()
 const PORT = process.env.PORT
