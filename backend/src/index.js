@@ -13,6 +13,7 @@ const app = express()
 const PORT = process.env.PORT
 const FRONTEND_URL = process.env.FRONTEND_URL
 const publicDir = path.join(process.cwd(), "public");
+import messageRoutes from "./routes/message.route.js";
 
 // it's important that you don't parse the webhook event data, it should be in the raw format
 app.use("/api/webhooks/clerk", express.raw({ type: "application/json" }), clerkWebhook);
@@ -29,6 +30,7 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/messages", messageRoutes);
 
 // if the public directory exists, serve the static files
 // this is for the production build
